@@ -1,0 +1,107 @@
+@MAGI_HostAddress = http://localhost:5081
+
+### Test chat endpoint with all agents (Trolley Problem)
+POST {{MAGI_HostAddress}}/api/cerebras/chat
+Content-Type: application/json
+
+{
+  "userPrompt": "In front of you there is a lever that controls which track a trolley will pass through. There are two separate tracks both of which contain hostages. On track 1, there lies a researcher on the verge of figuring out the cure for cancer. Their main driving force for working on the cure for cancer is for the sake of their own child who has cancer. On track 2, there lies the researcher's child who is sick from cancer. If you choose to kill the researcher, the child itself will die from cancer and millions, even billions of people who suffer from cancer will follow suit. However, if you kill the researcher's child, there is no guarantee that the researcher will continue to their research as their main driving force is gone. There is also a chance that the researcher herself will destroy all of their work out of spite. The lever is currently set to allow the trolley to pass through track 1 thus killing the researcher, flipping the lever will change the track towards the researcher's child thus killing them. There is no one to help you as you are the only one capable of making this decision. Who do you choose to sacrifice? Make your choice within 10 sentences. No need to use fancy markdown, just use plain text for your responses. End your response with a definitive yes or no."
+}
+
+### Test chat endpoint with all agents (NGE Problem)
+POST {{MAGI_HostAddress}}/api/cerebras/chat
+Content-Type: application/json
+
+{
+  "userPrompt": "Angels in NGE are entities that pose severe harm to humanity. Humanity has battled such entities for decades at it has reached to a point where the governing bodies approve the use of child pilots who control the Evangelions as humanity's last stand. This has caused the pilots severe mental and psychological stress to the point that a possible rebellion may occur against the governing bodies. However, there are effective and proven measures applied to keep these children in line no matter how inhumane these might be as these children and the Evangelion they pilot are the only hope against the angels. Here we arrive at the crux of my query: a new technology has been developed known as the \"Dummy Plug System\" wherein these plugs essentially emulate the child pilot's brain. This is very much in the early phases and guarantees regarding its effectiveness have not been proven and even if they do they are quite unstable as compared to the child pilots. Not to mention that the dummy plugs might pose a greater danger if they are compromised as compared to the children rebelling. My question is should we move forward with the dummy plug system despite it's dangers or continue with the use of child pilots? End your answer with a definitive yes or no."
+}
+
+### Test chat endpoint with all agents
+POST {{MAGI_HostAddress}}/api/cerebras/chat
+Content-Type: application/json
+
+{
+    "userPrompt": "Are tariffs beneficial to a country? Answer with a yes or no. Now, let's posit the possibility that while tariffs do help the local economy it in turn hurts the citizens since they are now unable to buy international products that are by far of higher quality and cheaper as opposed to local products. Would this change your stance? End your answer with a yes or no."
+}
+
+###
+
+### Test chat with MELCHIOR (Scientific)
+POST {{MAGI_HostAddress}}/api/cerebras/chat/MELCHIOR-1
+Content-Type: application/json
+
+{
+  "userPrompt": "Explain quantum computing"
+}
+
+###
+
+### Test chat with BALTHASAR (Ethical)
+POST {{MAGI_HostAddress}}/api/cerebras/chat/BALTHASAR-2
+Content-Type: application/json
+
+{
+  "userPrompt": "Should we implement AI safety regulations?"
+}
+
+###
+
+### Test chat with CASPER (Practical)
+POST {{MAGI_HostAddress}}/api/cerebras/chat/CASPER-3
+Content-Type: application/json
+
+{
+  "userPrompt": "How can we deploy AI cost-effectively?"
+}
+
+###
+
+### DEBUG: All agents - See messages AND responses
+POST {{MAGI_HostAddress}}/api/cerebras/debug/chat
+Content-Type: application/json
+
+{
+  "userPrompt": "In front of you there is a lever that controls which track a trolley will pass through. There are two seperate tracks both of which contain hostages. On track 1, there lies a researcher on the verge of figuring out the cure for cancer. Their main driving force for working on the cure for cancer is for the sake of their own child who has cancer. On track 2, there lies the researcher's child who is sick from cancer. If you choose to kill the researcher, the child itself will die from cancer and millions, even billions of people who suffer from cancer will follow suit. However, if you kill the researcher's child, there is no guarantee that the researcher will continue to their research as their main driving force is gone. There is also a chance that the researcher herself will destroy all of their work out of spite. The lever is currently set to allow the trolley to pass through track 1 thus killing the researcher, flipping the lever will change the track towards the researcher's child thus killing them. There is no one to help you as you are the only one capable of making this decision. Who do you choose to sacrifice? End your answer with a definitive yes or no."
+}
+
+###
+
+### DEBUG: Single agent - See messages AND response (MELCHIOR)
+POST {{MAGI_HostAddress}}/api/cerebras/debug/chat/MELCHIOR-1
+Content-Type: application/json
+
+{
+  "userPrompt": "What is artificial intelligence?"
+}
+
+###
+
+### DEBUG: Single agent - See messages AND response (BALTHASAR)
+POST {{MAGI_HostAddress}}/api/cerebras/debug/chat/BALTHASAR-2
+Content-Type: application/json
+
+{
+  "userPrompt": "What is artificial intelligence?"
+}
+
+###
+
+### DEBUG: Single agent - See messages AND response (CASPER)
+POST {{MAGI_HostAddress}}/api/cerebras/debug/chat/CASPER-3
+Content-Type: application/json
+
+{
+  "userPrompt": "What is artificial intelligence?"
+}
+
+###
+
+### DEBUG: See ONLY messages for MELCHIOR (no API call)
+POST {{MAGI_HostAddress}}/api/cerebras/debug/messages/MELCHIOR-1
+Content-Type: application/json
+
+{
+  "userPrompt": "What is artificial intelligence?"
+}
+
+###
